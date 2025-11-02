@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Win Go — Professional Edition (Real-Time)</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main id="app-container" class="app">
+    <header class="top-card">
+      <div class="brand">
+        <div class="logo">WinGo Pro</div>
+        <div class="user-actions">
+          <button id="logout-btn" class="icon-btn">⍇ Keluar</button>
+          <button class="icon-btn" id="refreshBtn">⟳</button>
+        </div>
+      </div>
+      <div class="wallet">
+        <div class="account-selector-wrap">
+          <select id="account-selector">
+            <option value="demo">Akun Demo</option>
+            <option value="real">Akun Real</option>
+          </select>
+          <button id="reset-saldo-btn" class="btn outline small-btn">Reset Saldo</button>
+        </div>
+        <div class="amount" id="saldoDisplay">Rp0</div>
+        <div class="sub">Saldo dompet</div>
+        <div class="actions">
+          <button id="withdraw-btn" class="btn withdraw">Withdraw</button>
+          <button id="deposit-btn" class="btn deposit">Deposit</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="modes">
+      <button class="mode active" data-mode="30s">Win Go<br><span>30s</span></button>
+      <button class="mode" data-mode="1m">Win Go<br><span>1Min</span></button>
+      <button class="mode" data-mode="3m">Win Go<br><span>3Min</span></button>
+      <button class="mode" data-mode="5m">Win Go<br><span>5Min</span></button>
+      <button class="mode" data-mode="10m">Win Go<br><span>10Min</span></button>
+    </section>
+
+    <section class="ticket">
+      <div class="ticket-left">
+        <div class="period-info">
+          <span class="period-title">Periode</span>
+          <strong id="periodCode">00000000000000</strong>
+        </div>
+      </div>
+      <div class="ticket-right">
+        <div class="countdown-wrap">
+          <span class="countdown-title">Hitung Mundur</span>
+          <div class="countdown" id="countdown">
+            <span class="flip-card" data-unit="minutes">00</span>:<span class="flip-card" data-unit="seconds">00</span>
+          </div>
+        </div>
+        <div class="result-wrap">
+          <span class="result-title">Hasil</span>
+          <div class="result-number-box">
+            <span id="result-number" class="result-number">?</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="color-row">
+      <button class="color-btn green" data-bet-type="HIJAU" data-color-theme="green">Hijau</button>
+      <button class="color-btn purple" data-bet-type="UNGU" data-color-theme="purple">Ungu</button>
+      <button class="color-btn red" data-bet-type="MERAH" data-color-theme="red">Merah</button>
+    </section>
+
+    <section class="balls" id="ballsGrid">
+      <div class="ball" data-num="0" data-color-theme="purple"><span class="num">0</span></div>
+      <div class="ball" data-num="1" data-color-theme="green"><span class="num">1</span></div>
+      <div class="ball" data-num="2" data-color-theme="red"><span class="num">2</span></div>
+      <div class="ball" data-num="3" data-color-theme="green"><span class="num">3</span></div>
+      <div class="ball" data-num="4" data-color-theme="red"><span class="num">4</span></div>
+      <div class="ball" data-num="5" data-color-theme="purple"><span class="num">5</span></div>
+      <div class="ball" data-num="6" data-color-theme="red"><span class="num">6</span></div>
+      <div class="ball" data-num="7" data-color-theme="green"><span class="num">7</span></div>
+      <div class="ball" data-num="8" data-color-theme="red"><span class="num">8</span></div>
+      <div class="ball" data-num="9" data-color-theme="green"><span class="num">9</span></div>
+    </section>
+
+    <section class="controls">
+      <div class="quick-mults">
+        <div class="mult-group x1-x5">
+          <button class="mult-quick" data-m="1">X1</button>
+          <button class="mult-quick active" data-m="2">X2</button>
+          <button class="mult-quick" data-m="3">X3</button>
+          <button class="mult-quick" data-m="4">X4</button>
+          <button class="mult-quick" data-m="5">X5</button>
+        </div>
+        <div class="mult-group x6-x10">
+          <button class="mult-quick" data-m="6">X6</button>
+          <button class="mult-quick" data-m="7">X7</button>
+          <button class="mult-quick" data-m="8">X8</button>
+          <button class="mult-quick" data-m="9">X9</button>
+          <button class="mult-quick" data-m="10">X10</button>
+        </div>
+        <button id="acak-btn" class="btn outline">Acak</button>
+      </div>
+      
+      <div class="bigsmall">
+        <button class="bs big" data-bet-type="BESAR" data-color-theme="blue">Besar</button>
+        <button class="bs small" data-bet-type="KECIL" data-color-theme="yellow">Kecil</button>
+      </div>
+    </section>
+    <section class="history">
+      <div class="tabs">
+        <button class="tab active" data-tab="hasil">Hasil</button>
+        <button class="tab" data-tab="grafik">Trend</button>
+        <button class="tab" data-tab="riwayat">Riwayat Saya</button>
+      </div>
+      <div class="tab-contents">
+        <div class="tab-pane" id="hasil" style="display:block;">
+          <div class="hasil-list-header">
+            <span>Periode</span><span>Nomor</span><span>Ukuran</span><span>Warna</span>
+          </div>
+          <div id="game-records-list" class="hasil-list"></div>
+        </div>
+        <div class="tab-pane" id="grafik" style="display:none;">
+          <div id="trend-section">
+            <h3 class="trend-header-flex">
+              <span>Trend Mingguan</span>
+              <span id="trend-clock"></span>
+            </h3>
+            <div id="trend-table"></div>
+          </div>
+        </div>
+        <div class="tab-pane" id="riwayat" style="display:none;">
+          <div class="hasil-list-header small-font">
+            <span>Periode</span><span>Mode</span><span>Taruhan</span><span>Jumlah</span><span>Status</span>
+          </div>
+          <div id="myHistoryList" class="hasil-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="bet-popup" class="popup-overlay" style="display:none;">
+    <div class="popup-content">
+      <h3 id="bet-popup-title">Pasang Taruhan</h3>
+      <div class="row presets">
+        <button class="preset" data-value="1000">1K</button>
+        <button class="preset" data-value="10000">10K</button>
+        <button class="preset" data-value="100000">100K</button>
+        <button class="preset" data-value="1000000">1M</button>
+      </div>
+      <div class="row quantity">
+        <label>Jumlah</label>
+        <div class="qty-controls">
+          <button id="qty-minus" class="qty-btn">-</button>
+          <input id="qty-input" type="number" value="1" min="1" />
+          <button id="qty-plus" class="qty-btn">+</button>
+        </div>
+      </div>
+      <div class="row mults">
+        <span>Kelipatan</span>
+        <div class="mult-container"></div>
+      </div>
+      <div class="popup-footer">
+        <button id="cancel-bet-btn" class="btn outline">Batal</button>
+        <div class="total">
+          <div>Total Taruhan</div>
+          <div id="total-display">Rp0</div>
+        </div>
+        <button id="place-bet-btn" class="btn primary">Pasang Taruhan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="maintenance-popup" class="popup-overlay" style="display:none;">
+    <div class="popup-content maintenance">
+      <h3>Pemberitahuan</h3>
+      <p>Fitur ini sedang dalam perawatan rutin. Silakan coba lagi nanti.</p>
+      <button id="close-maintenance-btn" class="btn primary">Tutup</button>
+    </div>
+  </div>
+
+  <div id="alert-popup" class="popup-overlay" style="display:none;">
+    <div class="popup-content alert">
+      <p id="alert-message"></p>
+      <button id="close-alert-btn" class="btn primary">OK</button>
+    </div>
+  </div>
+
+  <div id="notification-overlay" class="notification-overlay" style="display: none;">
+    <div class="notification-container"> 
+      
+      <div id="notif-popup-box" class="result-popup">
+        <h2 id="notif-title"></h2> 
+        <p class="label" id="notif-label">Lottery results</p> 
+        
+        <div class="lottery-results" id="notif-lotteryResults">
+          </div>
+    
+        <div class="result-paper">
+          <div class="bonus-value" id="notif-bonusValue">Rp0</div>
+          <div class="periode" id="notif-periodeValue">Period: -</div>
+        </div>
+    
+        <div class="auto-close">
+          <button class="close-btn" id="notif-closeBtn">&times;</button>
+          <span id="notif-autoCloseText">Auto close in 5s</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js" type="module"></script>
+</body>
+</html>
